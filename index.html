@@ -1,0 +1,58 @@
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loewe.uno</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #fff;
+      color: #000;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .blink {
+      font-size: 100px;
+      text-align: center;
+      margin: 20px auto;
+      transition: color 0.2s linear;
+    }
+    .beian {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #000;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: default;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="blink1" class="blink">你好</div>
+  <div id="blink2" class="blink">Loewe.uno</div>
+
+  <div class="beian" title="ICP/IP地址/域名信息备案管理系统"
+       onclick="window.open('https://beian.miit.gov.cn', '_blank')">
+       鲁ICP备2025197548号-1
+  </div>
+
+  <script>
+    const elements = [
+      document.getElementById('blink1'),
+      document.getElementById('blink2')
+    ];
+    const colors = ['#f00', '#0f0', '#00f', '#880', '#808', '#088', 'yellow', 'green', 'blue', 'gray'];
+    setInterval(() => {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      elements.forEach(el => el.style.color = color);
+    }, 200);
+  </script>
+</body>
+</html>
